@@ -1,0 +1,74 @@
+name: example
+description: "A flutter project to demonstrate obd2 package."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.2.3
+
+  # OBD2 & Bluetooth
+  flutter_blue_plus: ^2.1.0
+  obd2:
+    path: ../
+
+  # Permissions & Location
+  permission_handler: ^12.0.1
+  geolocator: ^14.0.2
+
+  # Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.2.0
+  path_provider: ^2.1.5
+
+  # State Management
+  provider: ^6.1.5+1
+
+  # Sensors
+  sensors_plus: ^7.0.0
+
+  # Internationalization
+  intl: ^0.20.2
+
+  # Maps & Navigation
+  flutter_map: ^7.0.1
+  latlong2: ^0.9.1
+  url_launcher: ^6.3.1
+  wakelock_plus: ^1.2.5
+
+  # AI & Voice
+  speech_to_text: ^7.0.0
+  http: ^1.2.2
+
+  # Images
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.13
+  hive_generator: ^2.0.1
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Asset management for custom fonts used in the dashboard
+  fonts:
+    - family: Segment7
+      fonts:
+        - asset: assets/fonts/Segment7.otf
+          weight: 400
+    - family: American Captain Patrius
+      fonts:
+        - asset: assets/fonts/AmericanCaptainPatrius02Fre.ttf
+          weight: 400
