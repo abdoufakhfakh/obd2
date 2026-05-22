@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 // Core OBD2
 import 'core/bluetooth_helper.dart';
@@ -17,9 +19,23 @@ import 'pages/home_page.dart';
 import 'pages/gps_page.dart';
 import 'pages/conversations_page.dart';
 import 'pages/profile_page.dart';
+import 'pages/sensors_page.dart';                    // ✅ ADDED
 
 // Services
 import 'services/user_service.dart';
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  FIREBASE CONFIGURATION
+// ═══════════════════════════════════════════════════════════════════════════
+const FirebaseOptions _firebaseOptions = FirebaseOptions(
+  apiKey: "AIzaSyCRktkUdJfE7vKV1llSBxcjlZMb6s5bdsw",
+  authDomain: "chauffeur-878df.firebaseapp.com",
+  projectId: "chauffeur-878df",
+  storageBucket: "chauffeur-878df.firebasestorage.app",
+  messagingSenderId: "875047902469",
+  appId: "1:875047902469:android:bf8922e94dd1d7ae706b6c",
+  databaseURL: "https://chauffeur-878df-default-rtdb.firebaseio.com",
+);
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  GLOBAL NOTIFIERS
@@ -34,14 +50,18 @@ final GlobalKey<ScaffoldMessengerState> snackBarKey =
 GlobalKey<ScaffoldMessengerState>();
 const Color background = Color(0xFF131313);
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialisation Firebase
+  await Firebase.initializeApp(options: _firebaseOptions);
+
   // Orientation portrait uniquement (comme demandé)
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  _loadPreferences();
+  await _loadPreferences();
   runApp(
     MultiProvider(
       providers: [
@@ -72,7 +92,7 @@ Future<void> _loadPreferences() async {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  VOICE NAVIGATION SERVICE
+//  VOICE NAVIGATION SERVICE (inchangé)
 // ═══════════════════════════════════════════════════════════════════════════
 enum VoiceIntentType { navigate, action, unknown }
 
@@ -158,23 +178,30 @@ class VoiceNavService {
     if (_matches(command, ['gps', 'carte', 'localisation', 'position', 'map'])) {
       return VoiceIntent(type: VoiceIntentType.navigate, pageIndex: 2);
     }
-    if (_matches(command,
-        ['assistant', 'chat', 'conversation', 'message', 'parler'])) {
+    // ✅ Commande vocale pour la page capteurs
+    if (_matches(command, ['capteurs', 'sensors', 'senseurs', 'accéléromètre'])) {
       return VoiceIntent(type: VoiceIntentType.navigate, pageIndex: 3);
     }
     if (_matches(command,
-        ['profil', 'compte', 'paramètres', 'settings', 'utilisateur'])) {
+        ['assistant', 'chat', 'conversation', 'message', 'parler'])) {
       return VoiceIntent(type: VoiceIntentType.navigate, pageIndex: 4);
+    }
+    if (_matches(command,
+        ['profil', 'compte', 'paramètres', 'settings', 'utilisateur'])) {
+      return VoiceIntent(type: VoiceIntentType.navigate, pageIndex: 5);
     }
 
     // Actions OBD2
-    if (_matches(command, ['démarrer stream', 'démarre', 'start stream', 'lancer'])) {
+    if (_matches(command,
+        ['démarrer stream', 'démarre', 'start stream', 'lancer'])) {
       return VoiceIntent(type: VoiceIntentType.action, action: 'start_stream');
     }
-    if (_matches(command, ['arrêter stream', 'arrête', 'stop stream', 'stopper'])) {
+    if (_matches(command,
+        ['arrêter stream', 'arrête', 'stop stream', 'stopper'])) {
       return VoiceIntent(type: VoiceIntentType.action, action: 'stop_stream');
     }
-    if (_matches(command, ['bluetooth', 'connecter', 'connexion bt', 'appareil'])) {
+    if (_matches(command,
+        ['bluetooth', 'connecter', 'connexion bt', 'appareil'])) {
       return VoiceIntent(type: VoiceIntentType.action, action: 'bluetooth');
     }
 
@@ -194,7 +221,7 @@ class VoiceNavService {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  SAMPLE APP
+//  SAMPLE APP (inchangé)
 // ═══════════════════════════════════════════════════════════════════════════
 class SampleApp extends StatelessWidget {
   const SampleApp({super.key});
@@ -269,7 +296,7 @@ class SampleApp extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  AUTH WRAPPER
+//  AUTH WRAPPER (inchangé)
 // ═══════════════════════════════════════════════════════════════════════════
 class AuthWrapper extends StatefulWidget {
   const AuthWrapper({super.key});
@@ -320,6 +347,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  MAIN WRAPPER — AppBar globale + bouton micro sur toutes les pages
+//  ✅ AJOUT DE LA PAGE SENSORS
 // ═══════════════════════════════════════════════════════════════════════════
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
@@ -336,15 +364,25 @@ class _MainWrapperState extends State<MainWrapper> {
     const HomePage(),
     const DashboardPageWrapper(),
     const GpsPage(),
+    const SensorsPage(),          // ✅ NOUVEAU : page capteurs
     const ConversationsPage(),
     const ProfilePage(),
   ];
 
-  final List<String> _titles = ['Accueil', 'OBD2', 'GPS', 'Assistant', 'Profil'];
+  final List<String> _titles = [
+    'Accueil',
+    'OBD2',
+    'GPS',
+    'Capteurs',    // ✅ titre pour la page capteurs
+    'Assistant',
+    'Profil'
+  ];
+
   final List<IconData> _icons = [
     Icons.home_rounded,
     Icons.speed_rounded,
     Icons.gps_fixed_rounded,
+    Icons.sensors_rounded,       // ✅ icône capteurs
     Icons.chat_bubble_rounded,
     Icons.person_rounded,
   ];
@@ -387,8 +425,12 @@ class _MainWrapperState extends State<MainWrapper> {
     final intent = _voiceService.parseCommand(command);
     switch (intent.type) {
       case VoiceIntentType.navigate:
-        setState(() => _currentIndex = intent.pageIndex!);
-        _showVoiceFeedback('➜ ${_titles[intent.pageIndex!]}');
+        if (intent.pageIndex != null && intent.pageIndex! < _pages.length) {
+          setState(() => _currentIndex = intent.pageIndex!);
+          _showVoiceFeedback('➜ ${_titles[intent.pageIndex!]}');
+        } else {
+          _showVoiceFeedback('Page non disponible');
+        }
         break;
       case VoiceIntentType.action:
         _executeAction(intent.action!);
@@ -459,7 +501,6 @@ class _MainWrapperState extends State<MainWrapper> {
             backgroundColor: appBarColor,
             elevation: 0,
             centerTitle: true,
-            // Masquer le titre "Accueil" pour l'onglet d'accueil (index 0)
             title: _currentIndex == 0
                 ? const SizedBox.shrink()
                 : Text(
@@ -561,7 +602,7 @@ class _MainWrapperState extends State<MainWrapper> {
             selectedItemColor: const Color(0xFF4F46E5),
             unselectedItemColor: isNight ? Colors.grey : Colors.grey[600],
             items: List.generate(
-              5,
+              _titles.length,
                   (i) => BottomNavigationBarItem(
                 icon: Icon(_icons[i], size: 24),
                 label: _titles[i],
@@ -575,7 +616,7 @@ class _MainWrapperState extends State<MainWrapper> {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  DASHBOARD PAGE WRAPPER
+//  DASHBOARD PAGE WRAPPER & DASHBOARD PAGE (inchangés)
 // ═══════════════════════════════════════════════════════════════════════════
 class DashboardPageWrapper extends StatefulWidget {
   const DashboardPageWrapper({super.key});
@@ -599,14 +640,10 @@ class _DashboardPageWrapperState extends State<DashboardPageWrapper> {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-//  DASHBOARD PAGE (OBD2)
-// ═══════════════════════════════════════════════════════════════════════════
 enum ValueType { percent, temperature }
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key, this.onLogout});
-
   final VoidCallback? onLogout;
 
   String _formatWithCommas(int value) =>
@@ -763,7 +800,6 @@ class DashboardPage extends StatelessWidget {
 
     return Column(
       children: [
-        // Barre d'icônes spécifique à la page OBD2
         Container(
           color: Colors.black,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -783,7 +819,6 @@ class DashboardPage extends StatelessWidget {
             ],
           ),
         ),
-        // Grille des données
         Expanded(
           flex: 7,
           child: SingleChildScrollView(
@@ -814,7 +849,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
         ),
-        // Panneau de contrôle Bluetooth / Stream
         Expanded(
           flex: 2,
           child: Container(
@@ -872,7 +906,7 @@ class DashboardPage extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  CONTROL BUTTON (composant réutilisable)
+//  CONTROL BUTTON (reste identique)
 // ═══════════════════════════════════════════════════════════════════════════
 class _ControlButton extends StatelessWidget {
   final IconData icon;

@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "875047902469",
+    "firebase_url": "https://chauffeur-878df-default-rtdb.firebaseio.com",
+    "project_id": "chauffeur-878df",
+    "storage_bucket": "chauffeur-878df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875047902469:android:defef3716eef8dbf706b6c",
+        "android_client_info": {
+          "package_name": "com.aceburgundy.example"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "875047902469-3pvvladltab4cph45k42qrv0e5m6o500.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRktkUdJfE7vKV1llSBxcjlZMb6s5bdsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "875047902469-3pvvladltab4cph45k42qrv0e5m6o500.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875047902469:android:bf8922e94dd1d7ae706b6c",
+        "android_client_info": {
+          "package_name": "com.example.chauffeur"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "875047902469-3pvvladltab4cph45k42qrv0e5m6o500.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRktkUdJfE7vKV1llSBxcjlZMb6s5bdsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "875047902469-3pvvladltab4cph45k42qrv0e5m6o500.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

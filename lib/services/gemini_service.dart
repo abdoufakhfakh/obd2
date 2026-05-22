@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 class GeminiService {
   // 🔐 Votre nouvelle clé API Groq
-  static const String _apiKey = 'sk-xxxxxxxxxxxxxxxx';
+  static const String _apiKey = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 
   static const String _baseUrl = 'https://api.groq.com/openai/v1/chat/completions';
 

@@ -342,10 +342,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           const SizedBox(height: 40),
           // Stats
-          _statRow('Kilomètres ce mois', '12,450 km', Icons.map, isNight),
-          _statRow('Temps de conduite', '184h', Icons.timer, isNight),
-          _statRow('Score éco-conduite', '94/100', Icons.eco, isNight),
-          const SizedBox(height: 30),
+
           // Menu
           _menuBtn(Icons.description, 'Mes documents', () => setState(() => _view = 'documents'), isNight),
           _menuBtn(Icons.language, 'Langue', _showLanguagePicker, isNight),

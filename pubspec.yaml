@@ -47,10 +47,16 @@ dependencies:
 
   # AI & Voice
   speech_to_text: ^7.0.0
+  flutter_tts: ^3.8.5      # ✅ AJOUTÉ pour la synthèse vocale
   http: ^1.2.2
 
   # Images
   image_picker: ^1.1.2
+
+  # Firebase (versions compatibles entre elles)
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  firebase_database: ^11.3.10
 
 dev_dependencies:
   flutter_test:
@@ -62,7 +68,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Asset management for custom fonts used in the dashboard
   fonts:
     - family: Segment7
       fonts:
